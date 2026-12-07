@@ -1,11 +1,16 @@
-
 function CardProjeto({ nome, descricao, tecnologias, link_github, ano }) {
+  const listaTecnologias = Array.isArray(tecnologias)
+    ? tecnologias
+    : typeof tecnologias === "string"
+    ? tecnologias.split(",").map((t) => t.trim())
+    : [];
+
   return (
     <article className="card">
       <h3>{nome}</h3>
 
       <p className="meta">
-        {tecnologias.join(", ")} · {ano}
+        {listaTecnologias.join(", ")} · {ano}
       </p>
 
       <p>{descricao}</p>

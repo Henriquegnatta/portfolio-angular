@@ -1,9 +1,8 @@
-
 import CardProjeto from './CardProjeto.jsx';
 import Catalogo from './Catalogo.jsx';
 import Contato from './Contato.jsx';
 
-function Inicio({ projetos, carregando, erro }) {
+function Inicio({ projetos = [], carregando, erro }) {
   return (
     <>
       <h2>Meus Projetos</h2>
