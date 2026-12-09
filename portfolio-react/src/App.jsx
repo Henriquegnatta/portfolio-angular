@@ -6,6 +6,7 @@ import Cabecalho from './Cabecalho.jsx';
 import Gestao from './Gestao.jsx';
 import Inicio from './Inicio.jsx';
 import Rodape from './Rodape.jsx';
+import NaoEncontrada from './NaoEncontrada.jsx';
 
 function App() {
   const [projetos, setProjetos] = useState([]);
@@ -47,6 +48,7 @@ function App() {
             }
           />
           <Route path="/gestao" element={<Gestao />} />
+          <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>
 
