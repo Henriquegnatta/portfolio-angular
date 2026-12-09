@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
@@ -16,9 +15,14 @@ function App() {
   useEffect(() => {
     async function buscarProjetos() {
       try {
-        const resposta = await API.get('/projetos');
+        const resposta = await fetch(`${API.defaults.baseURL}/projetos`);
 
-        setProjetos(resposta.data);
+        if (!resposta.ok) {
+          throw new Error('Falha ao buscar projetos (' + resposta.status + ')');
+        }
+
+        const dados = await resposta.json();
+        setProjetos(dados);
       } catch (falha) {
         console.error('Erro ao buscar projetos:', falha);
         setErro('Não foi possível carregar os projetos: ' + falha.message);
@@ -36,8 +40,13 @@ function App() {
 
       <main>
         <Routes>
-          <Route path="/" element={<Inicio />}/>
-          <Route path="/gestao"element={<Gestao />} />
+          <Route
+            path="/"
+            element={
+              <Inicio projetos={projetos} carregando={carregando} erro={erro} />
+            }
+          />
+          <Route path="/gestao" element={<Gestao />} />
         </Routes>
       </main>
 
